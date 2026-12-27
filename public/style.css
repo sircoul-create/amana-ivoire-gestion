@@ -1,0 +1,68 @@
+/* Idée directrice : le grand livre de comptes ouvert, une page par pôle. */
+:root{--ink:#1b2f66;--text:#26304a;--rule:#bfd0ec;--tint:#eaf1fb;--margin:#c93a4b;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.6 "Atkinson Hyperlegible",Verdana,sans-serif}
+h1,h2,h3,.brand strong,.motto,.trial{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;color:var(--ink);line-height:1.12;text-wrap:balance}
+h1,h2,h3,p,dl,ol{margin:0}
+h1{font-size:clamp(2.3rem,6.2vw,4.5rem);font-weight:700;letter-spacing:-.025em;max-width:17ch}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;letter-spacing:-.02em}
+h3{font-size:1.5rem;font-weight:700}
+a{color:var(--ink);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--margin);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,70rem);margin-inline:auto}
+.block{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.intro{margin-top:.9rem;max-width:60ch;font-size:1.15rem}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:2}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 2rem;padding-block:1.1rem}
+.brand{text-decoration:none}
+.brand strong{display:block;font-size:1.3rem}
+.brand span{font-size:.92rem;color:var(--text)}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+nav a{text-decoration:none;padding-block:.55rem}
+nav a:hover{text-decoration:underline}
+.hero{border-block:1px solid var(--rule);background:repeating-linear-gradient(#fff 0 2.45rem,var(--rule) 2.45rem 2.5rem)}
+.hero .wrap{padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem) clamp(1.25rem,5vw,4rem);border-left:2px solid var(--margin)}
+.hero h1,.hero .lead,.hero .motto{background:#fff;box-shadow:0 0 0 .5rem #fff}
+.lead{margin-top:2rem;max-width:56ch;font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.2rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:4px}
+.btn:hover{background:#0f1f4b}
+.link{background:#fff;padding:.4rem .5rem;font-weight:700}
+.motto{margin-top:2.75rem;font-size:1.3rem;font-weight:500;width:fit-content}
+.book{display:grid;grid-template-columns:1fr 1fr;margin-top:2.75rem;border:2px solid var(--ink);border-radius:6px}
+.page{padding:clamp(1.4rem,3vw,2.5rem)}
+.page+.page{border-left:2px solid var(--ink)}
+.page>p{margin:.8rem 0 1.4rem;min-height:4.8em}
+.page dl div{padding:.8rem 0;border-top:1px solid var(--rule)}
+dt{font-weight:700;color:var(--ink)}
+dd{margin:0}
+.goal{margin-top:2.25rem;max-width:68ch;font-size:1.15rem}
+.tint{background:var(--tint)}
+.steps{list-style:none;padding:0;margin-top:2.75rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:1rem}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:.5rem}
+.trial{margin-top:3rem;font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:500;padding-left:1.25rem;border-left:2px solid var(--margin);max-width:36ch}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,5rem);margin-top:2.5rem}
+.role{margin:.35rem 0 .9rem;font-weight:700}
+.contact{background:var(--ink);color:#fff}
+.contact h2,.contact a:not(.btn),.contact dt{color:#fff}
+.contact .block{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem clamp(2rem,6vw,5rem);align-items:start}
+.contact :focus-visible{outline-color:#fff}
+.btn.light{background:#fff;color:var(--ink);margin-top:1.75rem}
+.btn.light:hover{background:var(--tint)}
+.contact dl div{padding:.8rem 0;border-bottom:1px solid #5d70a6}
+.contact dt{font-weight:400}
+.contact dd{font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+footer{padding-block:2rem;font-size:.97rem}
+footer strong{color:var(--ink)}
+@media(max-width:800px){
+ .book,.team,.contact .block{grid-template-columns:1fr}
+ .page+.page{border-left:0;border-top:2px solid var(--ink)}
+ .page>p{min-height:0}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.steps{grid-template-columns:1fr}nav{gap:0 1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
